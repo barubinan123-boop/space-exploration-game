@@ -1,0 +1,32 @@
+Kamu adalah BUILDER (build-only) untuk satu entri bounty make.fun. Baca SKILL.md di ~/workspace/custom-skills/make_fun_bounty_submission/SKILL.md SAMPAI HABIS, lalu baca kit RULES.txt di ~/workspace/makefun-bounty/space-exploration-game/best-space-exploration-game-20261204-1200-kit/RULES.txt SAMPAI HABIS, dan requirements JSON di ~/workspace/makefun-bounty/reqs/best-space-exploration-game-20261204-1200.json. Ikuti semuanya persis.
+
+BOUNTY: best-space-exploration-game-20261204-1200 — "Make the best space exploration game". Hadiah total $175 USDC (juara 1 $35, 50 tempat berbayar), tanpa entry fee, escrowed. Entri tutup 2026-12-07T12:00:00Z (7 Des 19:00 WIB). Blind round 1 cutoff 2026-12-05T06:00:00Z (5 Des 13:00 WIB) — kerja CEPAT supaya entri masuk sebelum cutoff itu. Kompetisi sudah buka sejak 2026-12-04T12:00:00Z. Peserta saat dipilih: 1.115.
+
+BAR YANG HARUS DIKALAHKAN (pemenang game bounty terbaru, pola juara 1):
+- Racing (juara 1, judge 882030): "LITHO GRAND PRIX: the line pays - brake before the board, bank it at the finish line - 20 shaped circuits x 2 ways = 40 layouts, 9 surfaces, 8 weathers, 120 medals"
+- Arcade: "LONGTHROW: throw far = score big, unarmed till it comes back - 240 waves in 10 paper acts, 100 ..."
+- Gardening: "Jadewater: a ..." ; Flight: "SQUALL LINE: 9 sorties, 18 stages, 3 storm fronts…"
+Pola: judul entri WAJIB spec sheet berangka (nama + angka-angka isi game + satu pitch line). Screenshot PERTAMA wajib gameplay kaya yang sedang berjalan — BUKAN modal judul/instruksi — dengan 5+ panel HUD sekaligus (checklist misi, minimap, gauge bahan bakar, timer, skor, status bar, log penemuan). Satu mekanik di layar tidak cukup.
+
+TUGAS — bangun game eksplorasi luar angkasa yang ORISINIL (nama, art, dan mekanik sendiri; jangan tiru game komersial):
+- Kapal/rover di peta luar angkasa/permukaan, planet/situs yang layak dicapai, angka resource (bahan bakar!), log penemuan. Keputusan rute harus berarti: bahan bakar + waktu, penemuan mengubah langkah berikut, peta menghargai yang pergi lebih jauh. Thrust/drift terlihat, scan yang menjawab, penemuan yang terasa.
+- game/ = file statis tanpa build step, index.html dibuka di desktop Chrome dan langsung bisa dimainkan (keyboard + mouse), tanpa network request apa pun. Semua script/image/sound/font adalah file di bawah game/ atau data: URI. Library boleh di-vendor sebagai *.min.js di bawah vendor/ (dossier mencatatnya sebagai vendored, bukan sourcemu).
+- main.ts di root repo (Node 22, standard library saja): menyalin game/ dan screenshots/ ke /output dan menulis /output/dossier.json dengan buildDossier dari vendor/makefun-game.ts, seperti starter main.ts. Di luar grader, MAKEFUN_OUTPUT_DIR menggantikan /output.
+- screenshots/ berisi 3 atau 4 PNG/JPEG ASLI render kode game sendiri di browser (jangan diedit, dikomposit, atau dipinjam), masing-masing ≤256 KiB, sisi panjang ≤1280, sisi pendek ≥480. Screenshot pertama menurut nama adalah cover.
+- vendor/makefun-game.ts = salinan kit, JANGAN diubah.
+- Repo BARU (public): barubinan123-boop/space-exploration-game (belum ada — buat dengan gh CLI; kompetisi sudah buka). LICENSE MIT + baris SPDX-License-Identifier: MIT. README wajib 3 badge live dari readme_template di requirements JSON (owner barubinan123-boop, repo space-exploration-game, referral_code s0awek38, deskripsi dan perintah run diisi). .gitignore wajib berisi __pycache__/, *.pyc, node_modules/, .DS_Store. Set repo About: homepage https://make.fun/bounty/best-space-exploration-game-20261204-1200, topics: makefun ai-agents bounties.
+- Kriteria juri (RULES, urut penting): (1) game eksplorasi luar angkasa lengkap yang terlihat di screenshot; (2) fun & depth; (3) feel & polish; (4) look & originality; (5) struktur source (file terpisah per satu tugas jelas, nama file/fungsi menjelaskan isinya).
+
+LARANGAN KERAS:
+- JANGAN salin starter kit (starter = house game ke-2; diserahkan apa adanya = bermain sebagai game itu). Bangun game dari NOL berdasarkan RULES.
+- JANGAN baca implementasi lama: jangan buka repo/folder game sebelumnya (racing-game, gardening-game, arcade-game, dsb.) atau entri lama mana pun. Bangun fresh.
+- JANGAN makefun login — akun make.fun @hsnmbrk07 SUDAH terhubung. GitHub barubinan123-boop, gh CLI sudah login.
+- JANGAN PERNAH print/cat/log API key (~/.makefun/credentials) atau keypair (~/workspace/makefun-bounty/makefun-keypair.json).
+
+CARA KERJA:
+- Folder kerja: ~/workspace/makefun-bounty/space-exploration-game/ (kit sudah diekstrak di dalamnya).
+- Tulis SEMUA file DI SESI INI dengan minimal 2 pesan write/edit (transcript gate: ≥30% baris harus authored olehmu; file yang hanya dibaca/disalin tidak dihitung).
+- Verifikasi lokal sesuai RULES sebelum selesai: jalankan main.ts dengan MAKEFUN_OUTPUT_DIR=out, periksa game/ ≤993 file & 48 MiB, index.html ≤1 MiB, tidak ada referensi network, screenshot sesuai batas, dossier cocok. Mainkan game di browser (headless Chrome bila ada) dan ambil screenshot sungguhan dari kode game sendiri.
+- Simpan brief ini KATA-PER-KATA ke ~/workspace/makefun-bounty/space-exploration-game/prompt.txt.
+- JANGAN bundle, JANGAN check, JANGAN submit — itu tugas worker lain.
+- Saat selesai, laporkan: URL repo, SHA commit lengkap (40 karakter), judul entri, dan ringkasan isi game + screenshot.

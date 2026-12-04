@@ -1,0 +1,237 @@
+/* AURORA DRIFT — interface styling. Deep-space dark, teal and gold, monospace
+   readouts: the HUD should read as the Kestrel's own instruments. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04060f;
+  color: #dfe9f2;
+  font-family: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+.panel {
+  position: fixed;
+  background: rgba(6, 14, 30, 0.82);
+  border: 1px solid rgba(127, 212, 255, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+
+/* --- Top bar --- */
+#hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 8px 14px;
+  background: linear-gradient(rgba(4, 8, 18, 0.92), rgba(4, 8, 18, 0.55) 80%, transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.top-group { display: flex; flex-direction: column; gap: 2px; }
+.top-label { font-size: 10px; letter-spacing: 0.14em; color: #8fb8d8; }
+.top-value { font-size: 19px; font-weight: 700; color: #eaf4ff; }
+.top-group.gauge { min-width: 150px; }
+.status-group { margin-left: auto; text-align: right; }
+#hud-status { font-size: 14px; color: #7dffd4; }
+#hud-status.warn { color: #ffb347; }
+.nav-line { font-size: 11px; color: #8fb8d8; }
+#hud-clock.urgent { color: #ff6b5e; }
+
+.bar {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.bar-fill { height: 100%; border-radius: 5px; transition: width 0.15s linear; }
+.bar-fill.fuel { background: linear-gradient(90deg, #2e9e6b, #7dffd4); width: 100%; }
+.bar-fill.fuel.low { background: linear-gradient(90deg, #b03a2a, #ffb347); }
+.bar-fill.hull { background: linear-gradient(90deg, #2e7fb8, #8fd8ff); width: 100%; }
+.bar-fill.hull.low { background: linear-gradient(90deg, #b03a2a, #ff6b5e); }
+.bar-fill.scan { background: linear-gradient(90deg, #1d7a5c, #7dffd4); width: 0%; }
+
+/* --- Checklist (left) --- */
+#hud-checklist {
+  left: 12px;
+  top: 74px;
+  width: 268px;
+  font-size: 12px;
+  line-height: 1.55;
+  z-index: 4;
+}
+.check-head {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #7fd4ff;
+  margin: 6px 0 2px;
+}
+.check-head:first-child { margin-top: 0; }
+.check-line { color: #c8d8e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.check-line.done { color: #7dffd4; }
+
+/* --- Right column: minimap + scan --- */
+#hud-right {
+  right: 12px;
+  top: 74px;
+  width: 244px;
+  z-index: 4;
+  pointer-events: auto;
+}
+.panel-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #7fd4ff;
+  margin-bottom: 6px;
+}
+#hud-minimap {
+  display: block;
+  width: 220px;
+  height: 160px;
+  border: 1px solid rgba(127, 212, 255, 0.4);
+  border-radius: 4px;
+  cursor: crosshair;
+}
+.panel-note { font-size: 11px; color: #9fb8cc; line-height: 1.5; margin-top: 6px; }
+#hud-scan { margin-top: 10px; border-top: 1px solid rgba(127, 212, 255, 0.25); padding-top: 10px; }
+#hud-scan.active #hud-scan-title { color: #7dffd4; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(127, 255, 212, 0.6);
+  background: rgba(29, 122, 92, 0.35);
+  color: #dffff2;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+button:hover { background: rgba(29, 122, 92, 0.6); }
+#btn-scan { width: 100%; margin-top: 8px; }
+#btn-mute {
+  border-color: rgba(127, 212, 255, 0.5);
+  background: rgba(20, 60, 100, 0.35);
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+/* --- Discovery log (bottom left) --- */
+#hud-log {
+  left: 12px;
+  bottom: 12px;
+  width: 430px;
+  max-width: 46vw;
+  font-size: 12px;
+  line-height: 1.5;
+  z-index: 4;
+}
+.log-line { margin: 3px 0; color: #c8d8e8; }
+.log-time { color: #7fa8c8; margin-right: 6px; }
+.log-discovery { color: #ffd166; }
+.log-relic { color: #ff9de2; }
+.log-warn { color: #ff9a8a; }
+.log-score { color: #7dffd4; }
+.log-fuel { color: #8fd8ff; }
+.log-clue { color: #c9b8ff; }
+
+/* --- Controls (bottom right) --- */
+#hud-controls {
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 11px;
+  color: #9fb8cc;
+  z-index: 4;
+  pointer-events: auto;
+}
+#hud-controls b { color: #dfe9f2; }
+
+/* --- Centre toast --- */
+#hud-toast {
+  position: fixed;
+  left: 50%;
+  top: 128px;
+  transform: translateX(-50%);
+  max-width: 640px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffe9a8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 6;
+}
+#hud-toast.show { opacity: 1; }
+
+/* --- Full screens --- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(10, 20, 44, 0.55), rgba(2, 4, 10, 0.88));
+  z-index: 10;
+}
+.screen.hidden { display: none; }
+.screen-card {
+  max-width: 620px;
+  margin: 0 20px;
+  padding: 34px 40px;
+  background: rgba(6, 14, 30, 0.92);
+  border: 1px solid rgba(127, 212, 255, 0.45);
+  border-radius: 12px;
+  text-align: center;
+}
+.kicker { font-size: 11px; letter-spacing: 0.22em; color: #7fd4ff; }
+.screen-card h1 {
+  margin: 10px 0 4px;
+  font-size: 46px;
+  letter-spacing: 0.12em;
+  color: #eaf4ff;
+}
+#end-title.good { color: #7dffd4; }
+.tagline { font-size: 14px; color: #ffd166; margin: 6px 0 14px; }
+.brief { font-size: 14px; line-height: 1.65; color: #c8d8e8; text-align: left; }
+.specs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.specs div {
+  border: 1px solid rgba(127, 212, 255, 0.35);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #9fb8cc;
+}
+.specs b { display: block; font-size: 20px; color: #eaf4ff; }
+.screen-card button { font-size: 15px; padding: 12px 26px; margin-top: 6px; }
+.hint { font-size: 11px; color: #8fb8d8; margin-top: 14px; }
+.stats { font-size: 14px; line-height: 1.8; color: #c8d8e8; text-align: left; }
+.stats b { color: #eaf4ff; }

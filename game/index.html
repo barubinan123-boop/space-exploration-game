@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA DRIFT — chart the Veil</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<!-- Top bar: clock, score, fuel, hull, speed, status -->
+<header id="hud-top">
+  <div class="top-group">
+    <span class="top-label">CLOCK</span>
+    <span id="hud-clock" class="top-value">12:00</span>
+  </div>
+  <div class="top-group">
+    <span class="top-label">SCORE</span>
+    <span id="hud-score" class="top-value">0</span>
+  </div>
+  <div class="top-group gauge">
+    <span class="top-label">FUEL <span id="hud-fuel-text">240 / 240</span></span>
+    <div class="bar"><div id="hud-fuel-bar" class="bar-fill fuel"></div></div>
+  </div>
+  <div class="top-group gauge">
+    <span class="top-label">HULL <span id="hud-hull-text">100%</span></span>
+    <div class="bar"><div id="hud-hull-bar" class="bar-fill hull"></div></div>
+  </div>
+  <div class="top-group">
+    <span class="top-label">SPEED</span>
+    <span id="hud-speed" class="top-value">0 m/s</span>
+  </div>
+  <div class="top-group status-group">
+    <span id="hud-status" class="top-value status">SURVEYING THE VEIL</span>
+    <span id="hud-nav" class="nav-line">NAV — click the minimap to set a course</span>
+  </div>
+</header>
+
+<!-- Left: mission checklist -->
+<aside id="hud-checklist" class="panel"></aside>
+
+<!-- Right: minimap + scan readout -->
+<aside id="hud-right" class="panel">
+  <div class="panel-title">SECTOR MAP — THE VEIL</div>
+  <canvas id="hud-minimap" width="220" height="160"></canvas>
+  <div class="panel-note">Click the map to set a nav course. Gold dots: unscanned anomalies. Pink: relics.</div>
+  <div id="hud-scan">
+    <div id="hud-scan-title" class="panel-title">NEXT SCAN</div>
+    <div class="bar"><div id="hud-scan-bar" class="bar-fill scan"></div></div>
+    <div id="hud-scan-hint" class="panel-note"></div>
+    <button id="btn-scan" type="button">HOLD TO SCAN [E]</button>
+  </div>
+</aside>
+
+<!-- Bottom left: discovery log -->
+<section id="hud-log" class="panel"></section>
+
+<!-- Centre toast -->
+<div id="hud-toast"></div>
+
+<!-- Bottom right: controls -->
+<footer id="hud-controls" class="panel">
+  <span><b>W / ↑</b> thrust</span>
+  <span><b>A D</b> steer</span>
+  <span><b>S</b> brake</span>
+  <span><b>E</b> scan</span>
+  <span><b>P</b> pause</span>
+  <span><b>R</b> restart</span>
+  <button id="btn-mute" type="button">SOUND: ON</button>
+</footer>
+
+<!-- Title screen -->
+<div id="screen-title" class="screen">
+  <div class="screen-card">
+    <div class="kicker">MAKE.FUN · BEST SPACE EXPLORATION GAME</div>
+    <h1>AURORA DRIFT</h1>
+    <p class="tagline">12 worlds · 8 anomalies · 3 relics · 240 fuel · 12 minutes — chart the Veil and bring Kestrel home.</p>
+    <p class="brief">You are Captain <b>Mira Solen</b>, survey pilot of the Kestrel, alone in the Veil sector with one tank of fuel and a 12-minute window. Scan the anomalies the gold diamonds mark, dig the relics out of the places your scans reveal, and dock at Meridian Gate before the clock — or the tank — runs out. Thrust burns fuel. Gravity bends routes. The Choir will lend you fuel if you skim her clouds; the Maw will take everything if you drift too close.</p>
+    <div class="specs">
+      <div><b>12</b> worlds to visit</div>
+      <div><b>8</b> anomalies to scan</div>
+      <div><b>3</b> relics to recover</div>
+      <div><b>240</b> fuel to spend</div>
+      <div><b>12:00</b> on the clock</div>
+    </div>
+    <button id="btn-launch" type="button">LAUNCH THE KESTREL</button>
+    <p class="hint">W / ↑ thrust · A D steer · S brake · E scan · click the sector map to set a course · M sound</p>
+  </div>
+</div>
+
+<!-- End screen -->
+<div id="screen-end" class="screen hidden">
+  <div class="screen-card">
+    <h1 id="end-title">SURVEY COMPLETE</h1>
+    <p id="end-text" class="brief"></p>
+    <p id="end-stats" class="stats"></p>
+    <button id="btn-restart" type="button">FLY AGAIN [R]</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
